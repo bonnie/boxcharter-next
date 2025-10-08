@@ -3,12 +3,20 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "next lint --fix --max-warnings 1",
+    "prisma:init": "env-cmd -f .env.local npx prisma migrate dev --name init",
+    "prisma:migrate:deploy": "env-cmd -f .env.local npx prisma migrate deploy",
+    "prisma:migrate:dev": "env-cmd -f .env.local npx prisma migrate dev",
+    "prisma:seed": "env-cmd -f .env.local npx prisma db seed",
+    "ts-check": "tsc --noEmit"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.6",
     "next": "latest",
     "next-auth": "^5.0.0-beta.4",
-    "prisma": "^6.17.0",
+    "postgres": "^3.4.7",
     "react": "latest",
     "react-dom": "latest"
   },
@@ -16,6 +24,9 @@
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "drizzle-kit": "^0.31.5",
+    "env-cmd": "^11.0.0",
+    "tsx": "^4.20.6",
     "typescript": "latest"
   }
 }
